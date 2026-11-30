@@ -6,14 +6,17 @@ let sql: ReturnType<typeof neon> | null = null;
 let override: QueryFn | null = null;
 let devDb: Promise<QueryFn> | null = null;
 
+// Vercel's Neon integration names it STORAGE_DATABASE_URL when the database is connected with the default prefix.
+const DATABASE_URL = process.env.DATABASE_URL || process.env.STORAGE_DATABASE_URL;
+
 export async function query<T = Record<string, unknown>>(text: string, params: unknown[] = []): Promise<T[]> {
   if (override) return override<T>(text, params);
-  if (!process.env.DATABASE_URL) {
+  if (!DATABASE_URL) {
     if (process.env.NODE_ENV !== 'development') throw new Error('DATABASE_URL is not set');
     devDb ??= localDevDb();
     return (await devDb)<T>(text, params);
   }
-  sql ??= neon(process.env.DATABASE_URL);
+  sql ??= neon(DATABASE_URL);
   return (await sql.query(text, params)) as T[];
 }
 
