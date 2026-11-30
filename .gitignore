@@ -44,7 +44,7 @@ next-env.d.ts
 .superpowers
 
 # local dev database
-.pglite
+.pglite*
 
 .vercel
 .env*

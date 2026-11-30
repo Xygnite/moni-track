@@ -19,10 +19,9 @@ export default function TxnList({ rows, currency }: { rows: TxnRow[]; currency: 
               : `${r.category_name}`;
             return (
               <Link key={r.id} href={`/transactions/${r.id}`} className="entry">
-                <span className="txn-icon" aria-hidden="true">{r.is_transfer ? '🔁' : r.icon || '•'}</span>
                 <span className="entry-name grow">
                   {title}
-                  <span className="muted small txn-sub">{[r.note, r.is_transfer ? 'Transfer' : r.account_name].filter(Boolean).join(' · ')}</span>
+                  <span className="muted small txn-sub">{[r.note, r.is_transfer ? 'Transfer' : r.account_name].filter(Boolean).join(', ')}</span>
                 </span>
                 <span className={`num txn-amount ${r.is_transfer ? 'muted' : r.amount > 0 ? 'in' : ''}`}>
                   {formatMoney(r.is_transfer ? Math.abs(r.amount) : r.amount, currency, { sign: !r.is_transfer })}

@@ -7,16 +7,20 @@
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --container: 1440px; --app-width: 72rem; --narrow-width: 36rem; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif; --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --font-display: var(--font-sniglet), ui-rounded, system-ui, sans-serif; --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif; --font-outlier: var(--font-body);
   --display-weight: 800; --tracking-display: -0.01em;
   --radius: 22px; --radius-card: var(--radius); --radius-input: 14px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: var(--shadow);
   /* Nomi's line work and eye shine are the same in every theme. */
   --mascot-ink: #3d3340; --mascot-shine: #ffffff; --mascot-shadow: rgba(0, 0, 0, 0.06);
   --shadow-lift: 0 6px 18px rgba(80, 60, 90, 0.2);
+  /* Sticker sheet: a die-cut white edge, then a soft lift. --die is per theme (midnight darkens it). */
+  --die: #ffffff; --die-width: 3px; --dot-gap: 22px; --text-hero-figure: clamp(3rem, 2rem + 4vw, 5rem);
 }
 /* Roles derived from each palette. Declared on every [data-theme] so a preview resolves them in its own colours. */
 :root, [data-theme] {
   --well: color-mix(in oklab, var(--soft) 55%, var(--bg));
+  --backing-dot: color-mix(in oklab, var(--soft) 80%, var(--muted));
+  --sticker: drop-shadow(var(--die-width) 0 0 var(--die)) drop-shadow(calc(-1 * var(--die-width)) 0 0 var(--die)) drop-shadow(0 var(--die-width) 0 var(--die)) drop-shadow(0 calc(-1 * var(--die-width)) 0 var(--die)) drop-shadow(0 6px 8px color-mix(in oklab, var(--text) 18%, transparent));
   --rule: color-mix(in oklab, var(--text) 14%, var(--bg));
   --edge: color-mix(in oklab, var(--muted) 80%, var(--field));
   --focus: color-mix(in oklab, var(--primary) 50%, var(--text));

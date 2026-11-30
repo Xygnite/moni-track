@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito } from "next/font/google";
+import { Nunito, Sniglet } from "next/font/google";
 import { currentUser } from "@/lib/session";
 import { DEFAULT_THEME, THEMES } from "@/lib/themes";
 import "./globals.css";
 
 const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
+const sniglet = Sniglet({ variable: "--font-sniglet", weight: ["400", "800"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Moni Track",
@@ -21,7 +22,7 @@ export async function generateViewport(): Promise<Viewport> {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme={await userTheme()} className={nunito.variable}>
+    <html lang="en" data-theme={await userTheme()} className={`${nunito.variable} ${sniglet.variable}`}>
       <body>{children}</body>
     </html>
   );

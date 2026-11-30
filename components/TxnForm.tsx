@@ -48,7 +48,7 @@ export default function TxnForm({ id, draft, accounts, categories }: { id?: numb
             {shown.map((c, i) => (
               <label key={c.id} className="chip">
                 <input type="radio" name="categoryId" value={c.id} defaultChecked={draft.categoryId ? c.id === draft.categoryId : i === 0} required />
-                <span>{c.icon} {c.name}</span>
+                <span>{c.name}</span>
               </label>
             ))}
             {shown.length === 0 && <p className="muted small">No {kind} categories yet. Add one under Budgets.</p>}

@@ -11,8 +11,8 @@ export function mascotMood(spent: number, budget: number): Mood {
 }
 
 export const MOOD_MESSAGES: Record<Mood, string> = {
-  sleepy: 'A fresh month! Tap + when you spend 🌱',
-  happy: 'Nicely on track. Keep logging 🌱',
-  proud: 'Close to your plan and still inside it ✨',
-  worried: 'Over the plan this month. That happens, next month is fresh 💧',
+  sleepy: 'A fresh month! Tap Add when you spend.',
+  happy: 'Nicely on track. Keep logging.',
+  proud: 'Close to your plan and still inside it.',
+  worried: 'Over the plan this month. That happens, next month is fresh.',
 };

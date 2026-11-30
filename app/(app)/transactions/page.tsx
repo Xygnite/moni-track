@@ -43,7 +43,7 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
               Category
               <select name="categoryId" defaultValue={categoryId ?? ''}>
                 <option value="">All</option>
-                {categories.map((c) => <option key={c.id} value={c.id}>{c.icon} {c.name}</option>)}
+                {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </label>
           </div>

@@ -7,7 +7,7 @@ const line = { style: { stroke: 'var(--mascot-ink)' }, strokeWidth: 3, fill: 'no
 /** Moni, the app's mascot. Colours come from the --mascot-* CSS variables. */
 export default function Mascot({ mood, size = 96 }: { mood: Mood; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={`Moni the mascot looks ${mood}`}>
+    <svg className="moni" width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={`Moni the mascot looks ${mood}`}>
       <path d="M60 22 q-2 -12 10 -16 q2 12 -10 16z" style={{ fill: 'var(--mascot-leaf)' }} />
       <ellipse cx="60" cy="66" rx="44" ry="40" style={{ fill: 'var(--mascot-body)' }} />
       <ellipse cx="60" cy="100" rx="30" ry="5" style={{ fill: 'var(--mascot-shadow)' }} />

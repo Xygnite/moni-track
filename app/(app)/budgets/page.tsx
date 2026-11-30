@@ -8,16 +8,12 @@ import { saveCategoryAction } from './actions';
 function CategoryFields({ c, currency }: { c?: CategorySpend; currency: string }) {
   return (
     <>
-      <div className="row bottom">
-        <label className="field icon-field">
-          Icon
-          <input name="icon" defaultValue={c?.icon} maxLength={16} placeholder="🙂" />
-        </label>
-        <label className="field grow">
-          Name
-          <input name="name" defaultValue={c?.name} maxLength={40} required />
-        </label>
-      </div>
+      {/* Icons are no longer shown; the hidden field keeps a saved one so an edit doesn't wipe it. */}
+      <input type="hidden" name="icon" value={c?.icon ?? ''} />
+      <label className="field">
+        Name
+        <input name="name" defaultValue={c?.name} maxLength={40} required />
+      </label>
       {(!c || c.kind === 'expense') && (
         <label className="field">
           Monthly budget
@@ -45,7 +41,7 @@ export default async function BudgetsPage() {
         <details key={c.id} className="cat">
           <summary className="entry">
             <span className="entry-name">
-              {c.icon} {c.name} {c.archived && <span className="tag tag-off">archived</span>}
+              {c.name} {c.archived && <span className="tag tag-off">archived</span>}
             </span>
             <span className="muted small num">
               {kind === 'expense'
