@@ -10,7 +10,9 @@ const sniglet = Sniglet({ variable: "--font-sniglet", weight: ["400", "800"], su
 export const metadata: Metadata = {
   title: "Moni Track",
   description: "A cute money tracker",
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  // iOS ignores SVG touch icons, so the home-screen icon needs the PNG.
+  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
+  appleWebApp: { capable: true, title: "Moni", statusBarStyle: "default" },
 };
 
 const userTheme = async () => (await currentUser())?.theme ?? DEFAULT_THEME;
