@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const under = (path: string, href: string) => href === '/' || path === href || path.startsWith(`${href}/`);
+const under = (path: string, href: string) => path === href || (href !== '/' && path.startsWith(`${href}/`));
 
 /** Links with aria-current on the one whose href is the longest match for the current path. */
 export default function NavLinks({ links, className }: { links: { href: string; label: string; className?: string }[]; className?: string }) {

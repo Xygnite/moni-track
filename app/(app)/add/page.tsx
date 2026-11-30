@@ -1,13 +1,14 @@
 import Link from 'next/link';
-import TxnForm from '@/components/TxnForm';
+import ReceiptScan from '@/components/ReceiptScan';
 import { requireUser, userTimeZone } from '@/lib/session';
 import { lastAccountId, listAccounts, listCategories } from '@/lib/finance';
+import { getAiConfigs } from '@/lib/ai-settings';
 import { todayIn } from '@/lib/dates';
 
 export default async function AddPage() {
   const me = await requireUser();
-  const [accounts, categories, lastAccount, tz] = await Promise.all([
-    listAccounts(me.id), listCategories(me.id, { byRecent: true }), lastAccountId(me.id), userTimeZone(),
+  const [accounts, categories, lastAccount, tz, ai] = await Promise.all([
+    listAccounts(me.id), listCategories(me.id, { byRecent: true }), lastAccountId(me.id), userTimeZone(), getAiConfigs(),
   ]);
   const open = accounts.filter((a) => !a.archived);
   if (open.length === 0) {
@@ -23,13 +24,13 @@ export default async function AddPage() {
   return (
     <div className="narrow">
       <div className="screen-head"><h1>Add</h1></div>
-      <section className="panel">
-        <TxnForm
-          draft={{ kind: 'expense', amount: '', date: todayIn(tz), note: '', accountId, categoryId: null, toAccountId: null }}
-          accounts={accounts}
-          categories={categories}
-        />
-      </section>
+      <ReceiptScan
+        draft={{ kind: 'expense', amount: '', date: todayIn(tz), note: '', accountId, categoryId: null, toAccountId: null }}
+        accounts={accounts}
+        categories={categories}
+        aiReady={ai.length > 0}
+        isAdmin={me.role === 'admin'}
+      />
     </div>
   );
 }

@@ -61,3 +61,13 @@ create table if not exists transactions (
 );
 create index if not exists transactions_user_date on transactions (user_id, date);
 create index if not exists transactions_transfer on transactions (transfer_id);
+
+-- AI services for reading receipts, tried in order (fallback). Keys are encrypted with ENCRYPTION_KEY.
+create table if not exists ai_providers (
+  id serial primary key,
+  position int not null,
+  preset text not null,
+  model text not null,
+  api_key_enc text not null,
+  created_at timestamptz not null default now()
+);
