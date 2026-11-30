@@ -1,0 +1,5 @@
+.env*
+mockups/
+tests/
+.superpowers
+.pglite
